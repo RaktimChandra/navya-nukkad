@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice recorder · Navya Nukkad video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F3EE;--ink:#0E1B2C;--ink2:#3C4A5C;--ink3:#6B7684;--rule:#DDDBD2;--red:#D7262C;--gas:#E8961E;--ok:#1F7A4D;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-stretch:92%}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:30px;font-stretch:76%;font-weight:800;text-transform:uppercase;margin:0 0 6px}h1 span{color:var(--red)}
+.lede{color:var(--ink2);font-size:15.5px;line-height:1.5;margin:0 0 14px}
+.tips{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--ink2);line-height:1.5}
+.tips b{color:var(--ink)}.tips ul{margin:6px 0 0;padding-left:18px}
+.budget{position:sticky;top:0;z-index:5;background:rgba(244,243,238,.96);backdrop-filter:blur(6px);padding:10px 0;margin:14px 0 6px;border-bottom:1px solid var(--rule);display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
+.meter{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--rule);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink)}
+.meter i.over{background:var(--red)}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;margin-top:12px}
+.card.done{border-color:#9CCDB3}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--ink3)}
+.line{font-size:21px;line-height:1.42;margin:8px 0 12px;font-weight:500}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{appearance:none;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;font-size:15px;cursor:pointer;background:var(--ink);color:#fff}
+button.rec{background:var(--red)}button.ghost{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+button:disabled{opacity:.4;cursor:default}
+.t{font-family:var(--mono);font-size:15px;min-width:92px}.t.long{color:var(--red)}.t.good{color:var(--ok)}
+audio{width:100%;margin-top:10px;height:36px}
+.say{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:8px}
+.foot{margin-top:24px;font-size:13px;color:var(--ink3)}
+.err{color:var(--red);font-weight:600}
+</style></head><body><div class="wrap">
+<h1>Navya <span>Nukkad</span> · voice</h1>
+<p class="lede">Record the 2-minute video narration in your own voice, one scene at a time. Each line has a target time; stay close to it so the pictures stay in sync. When all 10 are green, send the files to Raktim (Share or Download). Nothing is uploaded anywhere by this page.</p>
+<div class="tips"><b>Before you start</b><ul>
+<li>Quiet room, fan off, door closed. Soft furnishings help; avoid a bathroom or an empty hall.</li>
+<li>Phone or laptop mic about 15–20 cm from your mouth, a little to the side. Same place for all 10 takes.</li>
+<li>Speak a touch slower than normal, with energy. Wait half a second after pressing Record before you speak.</li>
+<li>Say it like this: <b>Navya</b> = NUV-yaa · <b>Nukkad</b> = NOOK-kud · <b>Khaali do, bhara lo</b> = KHAA-lee doh, bhuh-RAA loh · <b>OMR</b>, <b>GST</b> letter by letter · <b>vortexxx</b> = vortex.</li>
+<li>Don't refresh this page until you have sent the files: recordings live only in this tab.</li></ul></div>
+<div class="budget"><span>Total <b id="tot">0.0</b> s of <b>115</b> s</span><div class="meter"><i id="bar"></i></div><span id="cnt">0/10 recorded</span></div>
+<div id="list"></div>
+<div class="row" style="margin-top:18px"><button id="shareAll" disabled>Share all 10</button><button class="ghost" id="dlAll" disabled>Download all</button></div>
+<p class="foot">The team then runs <code>video/use_own_voice.py</code>, which trims silence, levels the volume and re-times the video to your takes. Keep the total under 115 s so the finished video stays under 2:00.</p>
+<p class="err" id="err"></p>
+</div>
+<script>
+const LINES=[{"id": "s01", "text": "HPCL wants HP Navya in one crore kitchens within five years. Selling the cylinder is the easy part. The real test is the second refill. And the ninth.", "dur": 10.69}, {"id": "s02", "text": "The demand is already at the door. About three crore consumers now need a biometric check for subsidised refills. And seventeen lakh small cylinders sold in under four weeks, to people with only an ID.", "dur": 13.14}, {"id": "s03", "text": "But the cylinder is no longer a moat. IndianOil's XtraLite NOW is a comparable ten-kilo composite at a comparable price, refilled at select outlets and kiranas. Count outlets, and IndianOil wins.", "dur": 13.65}, {"id": "s04", "text": "Small cylinders have been allowed at fuel pumps since 2013, yet walk-in never took off. You can't see which outlet has a full one. Each can hold about ten without a licence. And the distributor earns on delivery, not on a walk-in swap.", "dur": 14.95}, {"id": "s05", "text": "So we built Navya Nukkad. Khaali do, bhara lo. Hand over the empty, take a full one.", "dur": 6.14}, {"id": "s06", "text": "Refill Radar predicts your empty day from your refill history, and holds a full Navya at the nearest HP outlet, with live stock, cylinder by cylinder. Order in HP Pay, or on Instamart. Collect at the corner.", "dur": 13.72}, {"id": "s07", "text": "At the counter, four scans close the swap in about two minutes. Every swap is credited to the territory distributor, so walk-in stops eating his income. He becomes the restocker.", "dur": 11.29}, {"id": "s08", "text": "The control tower sees every cylinder. When a rack drops to four, a milk-run tops it back to ten.", "dur": 6.51}, {"id": "s09", "text": "Does it fit? At the pace distributors ran in April's five-kilo rush, two point six counter sales a day, HPCL's own outlets and distributors can serve forty-five percent of one crore kitchens' refills as walk-in.", "dur": 13.95}, {"id": "s10", "text": "We'll prove it in ninety days on Chennai's OMR and GST corridor. HP Navya, a hundred times bigger. One swap at a time. Team vortexxx.", "dur": 10.37}]
+;
+const BUDGET=115, $=s=>document.querySelector(s);
+const takes={}; let rec=null, chunks=[], t0=0, tick=null, cur=null, stream=null;
+const ext=m=>m.includes('mp4')?'m4a':m.includes('ogg')?'ogg':'webm';
+function pickMime(){for(const m of ['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m;return ''}
+function render(){
+  $('#list').innerHTML=LINES.map((l,i)=>`<div class="card${takes[l.id]?' done':''}" id="c_${l.id}">
+   <div class="top"><span>Scene ${i+1} of 10 · ${l.id}</span><span>target ${l.dur.toFixed(1)} s</span></div>
+   <div class="line">${l.text}</div>
+   <div class="row"><button class="rec" data-r="${l.id}">${takes[l.id]?'Record again':'Record'}</button>
+   <span class="t" id="t_${l.id}">${takes[l.id]?fmt(takes[l.id].sec,l.dur):''}</span>
+   ${takes[l.id]?`<button class="ghost" data-d="${l.id}">Download</button>`:''}</div>
+   ${takes[l.id]?`<audio controls src="${takes[l.id].url}"></audio>`:''}</div>`).join('');
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>toggle(b.dataset.r,b));
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>download(b.dataset.d));
+  const done=Object.keys(takes).length, tot=Object.values(takes).reduce((a,t)=>a+t.sec,0);
+  $('#tot').textContent=tot.toFixed(1); $('#cnt').textContent=`${done}/10 recorded`;
+  $('#bar').style.width=Math.min(tot/BUDGET*100,100)+'%'; $('#bar').classList.toggle('over',tot>BUDGET);
+  $('#dlAll').disabled=!done; $('#shareAll').disabled=done<10||!navigator.canShare;
+}
+const fmt=(s,d)=>`${s.toFixed(1)} s ${s>d*1.12?'· a bit long':s<d*0.8?'· a bit fast':'· good'}`;
+async function toggle(id,btn){
+  if(rec&&rec.state==='recording'){ if(cur===id) rec.stop(); return; }
+  try{ stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false,channelCount:1}}); }
+  catch(e){ $('#err').textContent='Microphone blocked: allow mic access for this site in the browser settings, then try again.'; return; }
+  const mime=pickMime(); rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined); chunks=[]; cur=id;
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{clearInterval(tick); const type=rec.mimeType||mime||'audio/webm'; const blob=new Blob(chunks,{type});
+    const sec=(performance.now()-t0)/1000; if(takes[id])URL.revokeObjectURL(takes[id].url);
+    takes[id]={blob,url:URL.createObjectURL(blob),sec,ext:ext(type)}; cur=null; render(); };
+  rec.start(); t0=performance.now(); btn.textContent='Stop'; btn.classList.remove('rec');
+  document.querySelectorAll('[data-r]').forEach(b=>{if(b!==btn)b.disabled=true});
+  const dur=LINES.find(l=>l.id===id).dur, el=$('#t_'+id);
+  tick=setInterval(()=>{const s=(performance.now()-t0)/1000; el.textContent=`● ${s.toFixed(1)} / ${dur.toFixed(1)} s`; el.className='t'+(s>dur*1.12?' long':'');},100);
+}
+function fileOf(id){const t=takes[id]; return new File([t.blob],`${id}.${t.ext}`,{type:t.blob.type});}
+function download(id){const t=takes[id], a=document.createElement('a'); a.href=t.url; a.download=`${id}.${t.ext}`; document.body.appendChild(a); a.click(); a.remove();}
+$('#dlAll').onclick=async()=>{for(const id of Object.keys(takes).sort()){download(id); await new Promise(r=>setTimeout(r,600));}};
+$('#shareAll').onclick=async()=>{const files=LINES.map(l=>fileOf(l.id));
+  try{ if(navigator.canShare({files})) await navigator.share({files,title:'Navya Nukkad narration (10 takes)'}); else $('#err').textContent='This browser cannot share files; use Download all.'; }
+  catch(e){ if(e.name!=='AbortError') $('#err').textContent='Sharing failed: '+e.message+'. Use Download all.'; } };
+if(!window.MediaRecorder) $('#err').textContent='This browser cannot record audio. Use Chrome on Android or a laptop, or Safari on iPhone (iOS 14.3+).';
+render();
+</script></body></html>

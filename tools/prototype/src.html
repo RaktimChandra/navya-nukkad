@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navya Nukkad — working prototype · team vortexxx</title>
+<meta name="description" content="Navya Nukkad: a 2-minute walk-in swap for HP Navya composite LPG cylinders. Concept prototype by team vortexxx for HP Power Lab 3.0.">
+<style>
+@font-face{font-family:"Archivo";src:url(data:font/woff2;base64,__ARCHIVO__) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(data:font/woff2;base64,__PLEX400__) format("woff2");font-weight:400}
+@font-face{font-family:"Plex Mono";src:url(data:font/woff2;base64,__PLEX500__) format("woff2");font-weight:500}
+@font-face{font-family:"Plex Mono";src:url(data:font/woff2;base64,__PLEX600__) format("woff2");font-weight:600}
+:root{color-scheme:light;
+  --ink:#0E1B2C; --ink-2:#3C4A5C; --ink-3:#6B7684; --rule:#D9D8D0; --rule-2:#E8E7E0;
+  --paper:#F4F3EE; --card:#FFFFFF; --red:#D7262C; --red-ink:#A51C21; --blue:#1F4FA8; --blue-2:#E3EAF6;
+  --gas:#F0A53A; --gas-2:#FBE7C6; --ok:#2E7D4F; --ok-2:#DDEFE3; --warn:#B76E00; --bad:#B3261E;
+  --mono:"Plex Mono",ui-monospace,Menlo,Consolas,monospace; --sans:"Archivo",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* masthead */
+.mast{border-bottom:1px solid var(--rule);background:var(--paper)}
+.mast .wrap{display:flex;align-items:center;gap:22px;padding-top:22px;padding-bottom:18px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark h1{margin:0;font-size:30px;font-weight:800;font-stretch:78%;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.mark h1 span{color:var(--red)}
+.tag{font-size:15px;color:var(--ink-2);font-stretch:92%}
+.tag b{color:var(--ink);font-weight:650}
+.mtext{display:flex;flex-direction:column;gap:4px}
+.note{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(244,243,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{appearance:none;border:0;background:none;font:inherit;font-weight:600;font-stretch:88%;color:var(--ink-3);padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;font-size:14.5px}
+
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tab:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+section.view{display:none;padding:34px 0 56px}
+section.view.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lede{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:26px}
+.lede h2{margin:0;font-size:34px;line-height:1.08;font-weight:780;font-stretch:80%;letter-spacing:-.005em}
+.lede p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:560px}
+.kicker{font-size:14px;font-weight:650;font-stretch:92%;color:var(--red-ink);margin-bottom:8px}
+/* phone */
+.cust{display:grid;grid-template-columns:400px 1fr;gap:44px;align-items:start}
+.phone{width:380px;height:780px;border-radius:44px;background:#0b0f15;padding:12px;box-shadow:0 30px 60px -28px rgba(14,27,44,.45)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;background:#FAFAF7;overflow:hidden;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:12px 24px 6px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px}
+.appbar .who{font-size:13px;color:var(--ink-3)}
+.appbar .who b{display:block;color:var(--ink);font-size:17px;font-stretch:90%}
+.pill{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:99px;background:var(--blue-2);color:var(--blue);white-space:nowrap}
+.scr{flex:1;overflow-y:auto;padding:0 16px 18px}
+.scr::-webkit-scrollbar{display:none}
+.mine{background:var(--ink);color:#fff;border-radius:22px;padding:18px;display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center}
+.mine .lbl{font-size:12.5px;color:#9FB0C5}
+.mine .days{font-size:40px;font-weight:800;font-stretch:76%;line-height:1}
+.mine .days small{font-size:15px;font-weight:500;color:#C9D3DF;font-stretch:100%}
+.mine .why{font-size:12.5px;color:#C9D3DF;margin-top:6px}
+.cta{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:15.5px;padding:14px;cursor:pointer;font-stretch:90%}
+.cta:hover{background:#c21f25}.cta:active{transform:translateY(1px)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.auto{margin-top:12px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:12px 14px;font-size:13.5px}
+.auto small{display:block;color:var(--ink-3);font-size:12px}
+.sw{position:relative;width:44px;height:26px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;border-radius:99px;background:#C9CDD3;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(18px)}
+.h3{font-size:13.5px;font-weight:650;color:var(--ink-2);margin:20px 4px 8px}
+.nk{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .15s, transform .15s}
+.nk:hover{border-color:var(--ink-3)}
+.nk.sel{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.nk .t{font-weight:650;font-size:14.5px;font-stretch:92%}
+.nk .s{font-size:12px;color:var(--ink-3);margin-top:2px}
+.pips{display:flex;gap:3px;margin-top:8px}
+.pips i{width:13px;height:18px;border-radius:4px 4px 3px 3px;background:var(--rule-2);border:1px solid #D2D1C8}
+.pips i.f{background:var(--gas);border-color:#D08A22}
+.kind{font-family:var(--mono);font-size:10.5px;padding:2px 6px;border-radius:4px;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.code{margin:16px auto 6px;width:220px;height:220px;background:#fff;border:1px solid var(--rule);border-radius:18px;display:grid;place-items:center}
+.big{font-size:28px;font-weight:800;font-stretch:78%;line-height:1.08;margin:8px 4px}
+.muted{color:var(--ink-3);font-size:13px}
+.receipt{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px;margin-top:12px;font-size:13.5px}
+.receipt .row{padding:5px 0;border-bottom:1px dashed var(--rule-2)}
+.receipt .row:last-child{border-bottom:0}
+.backlink{background:none;border:0;font:inherit;color:var(--blue);cursor:pointer;padding:6px 2px;font-size:13.5px}
+/* explain column */
+.explain h3{font-size:19px;margin:0 0 8px;font-stretch:88%;font-weight:750}
+.step{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
+.step:first-of-type{border-top:0}
+.step .n{width:12px;height:16px;margin-top:4px;border-radius:4px 4px 3px 3px;background:var(--gas);border:1.5px solid #D08A22}
+.step p{margin:3px 0 0;color:var(--ink-2);font-size:14px}
+.step b{font-weight:650}
+.src{font-size:12px;color:var(--ink-3)}
+.src a{color:var(--ink-2)}
+/* counter */
+.counter{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:22px}
+.panel h3{margin:0 0 4px;font-size:18px;font-stretch:88%}
+.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 10px}
+.cyl{position:relative;height:118px;border-radius:22px 22px 12px 12px;border:1.5px solid #CFCDC3;background:#F7F6F1;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.cyl:before{content:"";position:absolute;top:8px;left:50%;width:30%;height:10px;transform:translateX(-50%);border-radius:4px;background:#D9D7CE}
+.cyl .lv{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(240,165,58,.65),rgba(240,165,58,.95));transition:height .6s ease}
+.cyl .id{position:relative;font-family:var(--mono);font-size:10px;margin-bottom:6px;color:var(--ink-2);background:rgba(255,255,255,.8);padding:1px 4px;border-radius:3px}
+.cyl.out{opacity:.35}
+.cyl.flash{animation:fl .8s ease}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(215,38,44,.6)}100%{box-shadow:0 0 0 12px rgba(215,38,44,0)}}
+.flow{list-style:none;margin:14px 0 0;padding:0}
+.flow li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--rule-2);color:var(--ink-3)}
+.flow li .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid #C5C3B9;display:grid;place-items:center;font-family:var(--mono);font-size:11px}
+.flow li.done{color:var(--ink)}.flow li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.flow li.now{color:var(--ink)}.flow li.now .dot{border-color:var(--red);color:var(--red)}
+.btn{appearance:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:650;font-stretch:90%;padding:11px 16px;border-radius:10px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ledger{font-family:var(--mono);font-size:12.5px;margin-top:14px;border-top:1px solid var(--rule);max-height:180px;overflow:auto}
+.ledger div{display:grid;grid-template-columns:64px 1fr auto;gap:8px;padding:7px 0;border-bottom:1px dashed var(--rule-2)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat div{background:var(--paper);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:600}
+.stat span{font-size:12px;color:var(--ink-3)}
+.banner{margin-top:12px;border-radius:10px;padding:10px 12px;font-size:13.5px;display:none}
+.banner.on{display:block}.banner.warn{background:var(--gas-2);color:#6A3F00}.banner.ok{background:var(--ok-2);color:#1B4D30}
+/* tower */
+.tower{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.1}
+.kpi span{font-size:12px;color:var(--ink-3)}
+.mapcard{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px 16px 10px}
+.clock{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px}
+.clock b{font-size:22px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.alerts{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;max-height:520px;overflow:auto}
+.alerts h3{margin:0 0 8px;font-size:17px;font-stretch:88%}
+.al{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--rule-2);font-size:13.5px}
+.al .t{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.al b{font-weight:650}
+.tagk{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:4px;margin-right:6px}
+.tagk.r{background:#FBE2E2;color:var(--bad)}.tagk.a{background:var(--gas-2);color:#6A3F00}.tagk.g{background:var(--ok-2);color:#1B4D30}.tagk.b{background:var(--blue-2);color:var(--blue)}
+/* math */
+.math{display:grid;grid-template-columns:380px 1fr;gap:32px}
+.ctrl{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px}
+.ctrl label{display:block;margin:16px 0 4px;font-weight:650;font-size:14px;font-stretch:92%}
+.ctrl label:first-child{margin-top:0}
+.ctrl .v{float:right;font-family:var(--mono);font-weight:600}
+.ctrl input[type=range]{width:100%;accent-color:var(--red)}
+.ctrl small{display:block;color:var(--ink-3);font-size:12px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.o{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px}
+.o .k{font-size:13.5px;font-weight:650;color:var(--ink-2)}
+.o .x{font-size:44px;font-weight:800;font-stretch:72%;line-height:1.05;margin:6px 0 2px}
+.o p{margin:4px 0 0;color:var(--ink-2);font-size:13.5px}
+.bar{height:10px;border-radius:99px;background:var(--rule-2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.bar i.r{background:var(--red)}
+.formula{grid-column:1/-1;font-family:var(--mono);font-size:12.5px;background:var(--ink);color:#DDE5EE;border-radius:14px;padding:16px 18px;line-height:1.7}
+.formula em{color:var(--gas);font-style:normal}
+.sources{border-top:1px solid var(--rule);margin-top:40px;padding:24px 0 50px;font-size:12.5px;color:var(--ink-3)}
+.sources ol{padding-left:18px;columns:2;column-gap:40px}
+.sources li{margin-bottom:6px;break-inside:avoid}
+footer{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 0 40px}
+@media (max-width:980px){
+  .lede,.cust,.counter,.tower,.math,.out{grid-template-columns:1fr}
+  .phone{margin:0 auto}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .sources ol{columns:1}
+  .note{margin-left:0}
+}
+@media (max-width:600px){
+  .tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:visible;padding-left:12px;padding-right:12px}
+  .tab{padding:11px 6px 9px;font-size:13.5px;text-align:center}
+  .cust>*,.counter>*,.tower>*,.math>*,.out>*,.lede>*{min-width:0}
+  .phone{width:100%;max-width:380px;height:720px;border-radius:36px;padding:9px}
+  .screen{border-radius:28px}
+  .mine{grid-template-columns:64px 1fr}
+  .mast .wrap{padding-top:16px;padding-bottom:12px;gap:12px}
+  .tower .row{flex-wrap:wrap;gap:8px}
+  .tower .row>.muted{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a class="mark" href="#" aria-label="Navya Nukkad home">
+      <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><rect x="11" y="1" width="12" height="6" rx="2" fill="#0E1B2C"/><path d="M5 10h24a4 4 0 0 1 4 4v24a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V14a4 4 0 0 1 4-4Z" fill="#fff" stroke="#0E1B2C" stroke-width="2"/><rect x="3" y="24" width="28" height="17" rx="3" fill="#F0A53A"/><rect x="3" y="10" width="28" height="5" fill="#D7262C"/></svg>
+      <h1>Navya <span>Nukkad</span></h1>
+    </a>
+    <div class="mtext"><div class="tag"><b>Khaali do, bhara lo.</b> A 2-minute swap at the corner, so the second refill is as easy as the first sale.</div>
+    <div class="note">Concept prototype by team vortexxx for HP Power Lab 3.0 · not an HPCL product · outlets, people and numbers in the demos are simulated unless a source is cited</div></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Prototype views">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-v="v1">Customer</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="v2">Nukkad counter</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="v3">City control tower</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="v4">The 100X math</button>
+  </div>
+</nav>
+<main class="wrap">
+
+<!-- 01 CUSTOMER -->
+<section class="view on" id="v1" role="tabpanel">
+  <div class="lede">
+    <div><div class="kicker">Customer, inside HP Pay</div><h2>Know before you run out. Swap in two minutes, round the corner.</h2></div>
+    <p>The customer never books a delivery slot unless they want one. Refill Radar predicts the empty day from past refills, holds a full Navya at the nearest nukkad, and the swap is a scan at the counter. Try it: reserve, then swap.</p>
+  </div>
+  <div class="cust">
+    <div class="phone"><div class="screen" id="app">
+      <div class="sbar"><span id="sclock">7:42</span><span>5G · 82%</span></div>
+      <div class="appbar"><div class="who">HP Pay · Navya<b>Hi, Ananya</b></div><span class="pill">Sholinganallur</span></div>
+      <div class="scr" id="scr"></div>
+    </div></div>
+    <div class="explain">
+      <h3>What changes for the customer</h3>
+      <div class="step"><div class="n"></div><div><b>Refill Radar, not a guess.</b><p>Navya's translucent wall shows the level; HP Pay already holds every refill date. Radar turns the two into "about 3 days left" and reserves a full one before the kitchen goes cold. Opt-out, never forced.</p></div></div>
+      <div class="step"><div class="n"></div><div><b>Live stock at every nukkad.</b><p>HP fuel outlets and HP Gas showrooms first, then appointed kiranas. Each holds at most about 10 full Navyas (the 100 kg limit for a dealer or distributor sales room under the Gas Cylinders Rules, 2016), so stock is shown cylinder by cylinder.</p></div></div>
+      <div class="step"><div class="n"></div><div><b>Order anywhere, collect at the corner.</b><p>The same reservation works from HP Pay or a quick-commerce app. HPCL is the only oil company we found with a quick-commerce partner (as of Dec 2026); Nukkad turns that front door into a 2-minute pickup instead of a delivery trip.</p></div></div>
+      <div class="step"><div class="n"></div><div><b>Pay for gas only.</b><p>Navya cylinders are owned outright, so a full one is exchanged for an empty one of the same type. Ownership travels with the swap; the counter never refills, it only exchanges sealed, plant-filled cylinders.</p></div></div>
+      <p class="src">Sources: HPCL Navya page (100+ cities, HP Pay booking, ID-only, cylinder sold outright, Pick &amp; Go proposed) [1]; Gas Cylinders Rules, 2016, rule 44(c) [2]; HPCL–Instamart launch [3].</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 COUNTER -->
+<section class="view" id="v2" role="tabpanel">
+  <div class="lede">
+    <div><div class="kicker">Nukkad counter, for the HP outlet attendant</div><h2>Four scans, one swap, and the distributor still gets paid.</h2></div>
+    <p>5 kg free-trade cylinders have been sold at petrol pumps since November 2013, and HPCL already sells HP Appu at select outlets. The counter targets three breaks our desk research suggests, to be field-tested: no live stock, no restock trigger, and no one in the chain paid for a walk-in.</p>
+  </div>
+  <div class="counter">
+    <div class="panel">
+      <div class="row"><div><h3>HP Outlet · OMR Navalur</h3><div class="muted">Distributor of record: Sri Lakshmi HP Gas (sample)</div></div><span class="kind num" id="stockTxt">6 / 10 full</span></div>
+      <div class="rack" id="rack"></div>
+      <div class="banner warn" id="restock">Stock at 4 full. Milk-run requested from the distributor godown, ETA 1 h 40 min. Customers now see "low stock" in the app.</div>
+      <div class="stat">
+        <div><b class="num" id="cSw">23</b><span>swaps today</span></div>
+        <div><b class="num" id="cTime">1:54</b><span>median swap time</span></div>
+        <div><b class="num" id="cEarn">₹0</b><span>distributor credit today</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Swap a walk-in customer</h3>
+      <div class="muted">Reservation NN-48219 · Ananya · held till 20:40</div>
+      <ul class="flow" id="flow">
+        <li class="now"><span class="dot">1</span><span>Scan customer's pickup code in HP Pay</span><span class="num">—</span></li>
+        <li><span class="dot">2</span><span>Scan the empty Navya's QR, check seal and wall for damage</span><span class="num">—</span></li>
+        <li><span class="dot">3</span><span>Weigh the empty (tare check, blocks illegal part-fills)</span><span class="num">—</span></li>
+        <li><span class="dot">4</span><span>Scan the full Navya out of the rack and hand over</span><span class="num">—</span></li>
+      </ul>
+      <div class="row" style="margin-top:14px;justify-content:flex-start;gap:10px"><button class="btn" id="nextStep">Scan pickup code</button><button class="btn alt" id="resetSwap">New customer</button></div>
+      <div class="banner ok" id="swapDone"></div>
+      <div class="ledger" id="ledger" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TOWER -->
+<section class="view" id="v3" role="tabpanel">
+  <div class="lede">
+    <div><div class="kicker">City control tower, for the HPCL LPG regional office</div><h2>One day on the OMR–GST corridor, in ninety seconds.</h2></div>
+    <p>Every Navya carries a QR identity, so the tower sees each swap, each empty in transit and each node about to run dry. Press play to watch a simulated day: nodes turn amber before they empty, and the milk-run planner refills them.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b class="num" id="kSw">0</b><span>swaps today</span></div>
+    <div class="kpi"><b class="num" id="kOut">0 min</b><span>node stock-out time</span></div>
+    <div class="kpi"><b class="num" id="kRun">0</b><span>milk-runs dispatched</span></div>
+    <div class="kpi"><b class="num" id="kFlag">0</b><span>integrity flags</span></div>
+  </div>
+  <div class="tower">
+    <div class="mapcard">
+      <div class="row"><div class="clock"><button class="btn" id="play">Play the day</button><span>Simulated time</span><b class="num" id="tclock">06:00</b></div><span class="muted">24 nukkads · 4 distributors (all simulated)</span></div>
+      <svg id="map" viewBox="0 0 760 520" role="img" aria-label="Transit-style map of simulated nukkads along OMR and GST Road, Chennai" style="width:100%;height:auto;margin-top:10px"></svg>
+      <div class="legend"><span><i style="background:#2E7D4F"></i>6+ full</span><span><i style="background:#F0A53A"></i>3–5 full</span><span><i style="background:#D7262C"></i>0–2 full</span><span><i style="background:#1F4FA8"></i>distributor godown</span><span><i style="background:#0E1B2C"></i>milk-run van</span></div>
+    </div>
+    <div class="alerts"><h3>Live events</h3><div id="events"><div class="muted" style="padding:8px 0">Press play to start the simulated day.</div></div></div>
+  </div>
+</section>
+
+<!-- 04 MATH -->
+<section class="view" id="v4" role="tabpanel">
+  <div class="lede">
+    <div><div class="kicker">The 100X math</div><h2>The 100X network mostly exists already. HPCL owns it.</h2></div>
+    <p>Move the sliders. Refill cadence and counter pace come from public data, cited below; the walk-in share is the one input still to be measured. At today's counter pace, HPCL's existing outlets and distributors can carry about 45% of refills as walk-in swaps, and the spare-cylinder float costs tens of crores, not thousands.</p>
+  </div>
+  <div class="math">
+    <div class="ctrl">
+      <label>Navya kitchens <span class="v num" id="lK"></span></label><input type="range" id="sK" min="1" max="100" step="1" value="100"><small>lakh households · HPCL's goal is 1 lakh → 1 crore in 5 years</small>
+      <label>Refills per kitchen per year <span class="v num" id="lR"></span></label><input type="range" id="sR" min="3" max="10" step="0.1" value="6.7"><small>10 kg each · Ujjwala homes use 4.71 × 14.2 kg a year = 6.7 × 10 kg; other homes 6–7 × 14.2 kg = 8.5 to 9.9. Singles and backup users fewer.</small>
+      <label>Share of refills done walk-in <span class="v num" id="lW"></span></label><input type="range" id="sW" min="0" max="80" step="5" value="40"><small>not yet measured: our survey and the pilot measure it · the rest stay home-delivered</small>
+      <label>Swaps per nukkad per day <span class="v num" id="lS"></span></label><input type="range" id="sS" min="1" max="12" step="0.1" value="2.6"><small>2.6 = April 2026 5 kg rush: 17.25 lakh cylinders in 26 days across 25,605 distributorships · a 10-cylinder rack with daily restock allows more</small>
+      <label>Spare cylinders per nukkad <span class="v num" id="lF"></span></label><input type="range" id="sF" min="4" max="10" step="1" value="10"><small>HPCL-owned float sitting in racks (≤10 under the PESO limit)</small>
+    </div>
+    <div class="out">
+      <div class="o"><div class="k">Refills a day at target</div><div class="x num" id="oDay"></div><p id="oDayP"></p></div>
+      <div class="o"><div class="k">Walk-in HPCL can carry today</div><div class="x num" id="oAbs"></div><p id="oAbsP"></p></div>
+      <div class="o"><div class="k">Added home-delivery load</div><div class="x num" id="oLoad"></div><p id="oLoadP"></p><div class="bar"><i class="r" id="bLoad"></i></div></div>
+      <div class="o"><div class="k">Nukkads needed</div><div class="x num" id="oNodes"></div><p id="oNodesP"></p><div class="bar"><i id="bNodes"></i></div></div>
+      <div class="o"><div class="k">HPCL float capital</div><div class="x num" id="oCap"></div><p id="oCapP"></p></div>
+      <div class="formula" id="formula"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sources">
+  <b style="color:var(--ink)">Sources</b> (accessed 2–3 Dec 2026)
+  <ol>
+    <li><a href="https://hindustanpetroleum.com/pages/navya">HPCL, HP Navya product page</a> — 100+ cities, HP Pay booking, ID-only, cylinder ₹3,186, regulator ₹295, buyback ₹1,100, Pick &amp; Go proposed (updated 10 Sep 2026)</li>
+    <li><a href="https://peso.gov.in/sites/default/files/2024-08/FAQ-GCR-2024.pdf">PESO FAQ on the Gas Cylinders Rules, 2016</a> — no licence up to 100 kg LPG in an oil company dealer or distributor sales room</li>
+    <li><a href="https://www.business-standard.com/companies/news/instamart-hpcl-launch-india-s-first-on-demand-lpg-delivery-service-126071500582_1.html">Business Standard, Instamart–HPCL launch, 15 Jul 2026</a></li>
+    <li><a href="https://psuwatch.com/newsupdates/hpcl-ensures-uninterrupted-lpg-supply-to-913-crore-customers-amid-global-supply-disruptions">PSU Watch, 8 Jun 2026</a> — HPCL delivered 432.82 lakh domestic cylinders, 1 May–7 Jun 2026</li>
+    <li><a href="https://www.business-standard.com/article/pti-stories/sale-of-5-kg-lpg-cylinders-allowed-at-pumps-across-nation-113110400721_1.html">Business Standard/PTI, 4 Nov 2013</a> — 5 kg free-trade LPG allowed at fuel pumps nationwide</li>
+    <li><a href="https://www.indianchemicalnews.com/gas/time-technoplast-bags-rs-3814-crore-hpcl-order-for-14-lakh-composite-lpg-cylinders-31179">Indian Chemical News, 21 Jul 2026</a> — 1.4 lakh composite cylinders for ₹38.14 crore (≈₹2,724 each)</li>
+    <li><a href="https://theprint.in/economy/govt-says-86-6-ujjwala-households-now-use-lpg-as-primary-fuel-defends-9-to-4-refills-subsidy-cut/2995543/">ThePrint, 24 Jul 2026</a> — Lok Sabha reply: Ujjwala homes used 4.71 × 14.2 kg cylinders a year in FY 2025-26</li>
+    <li><a href="https://www.freepressjournal.in/business/indias-lpg-consumption-soars-44-since-2017-import-dependence-remains-high">Crisil Ratings via IANS/Free Press Journal, 26 Nov 2025</a> — non-Ujjwala homes steady at 6–7 cylinders a year</li>
+    <li><a href="https://ppac.gov.in/dealers-distributors-commission-on-petrol-diesel-pds-kerosene-domestic-lpg/dealers-commission-on-petrol-and-diesel">PPAC, distributor commission on domestic LPG</a> — ₹73.08 per 14.2 kg and ₹36.54 per 5 kg since 4 Oct 2023</li>
+    <li><a href="https://ianslive.in/25605-lpg-distributorships-in-india-17677-in-rural-areas-govt--20260316143435">IANS, 16 Mar 2026</a> — 25,605 LPG distributorships in India (all public-sector oil companies)</li>
+    <li><a href="https://www.tribuneindia.com/news/business/over-17-25-lakh-5-kg-lpg-cylinders-sold-since-march-23-amid-supply-push-govt/">Tribune/ANI, 18 Apr 2026</a> — 17.25 lakh 5 kg free-trade cylinders sold since 23 Mar 2026</li>
+  </ol>
+</div>
+<footer>Navya Nukkad prototype v1 · team vortexxx (SRMIST) · HP Power Lab 3.0, track: HP NAVYA — The 100X Growth Challenge · Data in demos is simulated.</footer>
+</main>
+
+<script>
+(()=>{
+/* ---------- utilities ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let seed=20261213; const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const fmtL=n=>{ if(n>=1e7) return (n/1e7).toFixed(n>=1e8?0:2).replace(/\.00$/,'')+' crore'; if(n>=1e5) return (n/1e5).toFixed(1).replace(/\.0$/,'')+' lakh'; return Math.round(n).toLocaleString('en-IN'); };
+
+/* ---------- tabs ---------- */
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id===t.dataset.v));
+  history.replaceState(null,'','#'+t.dataset.v);
+}));
+const h=location.hash.slice(1); if(['v1','v2','v3','v4'].includes(h)) $(`.tab[data-v=${h}]`).click();
+
+/* ---------- 01 customer app ---------- */
+const nukkads=[
+ {n:'HP Outlet · OMR Navalur',k:'Fuel outlet',d:0.6,full:6,open:'24 h'},
+ {n:'Sri Lakshmi HP Gas showroom',k:'Distributor',d:1.4,full:9,open:'till 19:00'},
+ {n:'Murugan Stores, Semmancheri',k:'Appointed kirana',d:1.1,full:2,open:'till 22:00'},
+ {n:'HP Outlet · Sholinganallur jn',k:'Fuel outlet',d:2.3,full:7,open:'24 h'}
+];
+let state={screen:'home',sel:0,auto:true,days:3};
+const cylSVG=(lvl,w=74)=>`<svg width="${w}" viewBox="0 0 74 110" aria-hidden="true"><rect x="25" y="2" width="24" height="10" rx="3" fill="#D7262C"/><path d="M12 16h50a8 8 0 0 1 8 8v70a12 12 0 0 1-12 12H16A12 12 0 0 1 4 94V24a8 8 0 0 1 8-8Z" fill="rgba(255,255,255,.08)" stroke="#9FB0C5" stroke-width="2"/><clipPath id="cp"><path d="M12 16h50a8 8 0 0 1 8 8v70a12 12 0 0 1-12 12H16A12 12 0 0 1 4 94V24a8 8 0 0 1 8-8Z"/></clipPath><rect clip-path="url(#cp)" x="0" y="${106-88*lvl}" width="74" height="${88*lvl}" fill="#F0A53A"/><rect x="4" y="16" width="66" height="10" fill="#D7262C" clip-path="url(#cp)"/></svg>`;
+const pips=f=>'<div class="pips">'+Array.from({length:10},(_,i)=>`<i class="${i<f?'f':''}"></i>`).join('')+'</div>';
+function render(){
+  const s=$('#scr'); const N=nukkads[state.sel];
+  if(state.screen==='home'){
+    s.innerHTML=`<div class="mine">${cylSVG(0.18)}<div><div class="lbl">Your Navya, Refill Radar</div><div class="days">~${state.days} <small>days left</small></div><div class="why">From your last 4 refills (every 37–41 days) and today's wall check.</div></div></div>
+    <button class="cta" id="res">Reserve a full Navya near me</button>
+    <div class="auto row"><div>Auto-reserve when 2 days are left<small>We hold one at your usual nukkad. Skip any time.</small></div><label class="sw"><input type="checkbox" id="au" ${state.auto?'checked':''}><span></span></label></div>
+    <div class="h3">Nukkads near you, live stock</div>
+    ${nukkads.map((x,i)=>`<div class="nk ${i===state.sel?'sel':''}" data-i="${i}"><div class="row"><div class="t">${x.n}</div><span class="kind">${x.k}</span></div><div class="s num">${x.d} km · ${x.open} · ${x.full} full</div>${pips(x.full)}</div>`).join('')}
+    <p class="muted" style="margin:10px 4px">Prefer delivery? <button class="backlink" id="deliv">Book a 90-minute home delivery instead</button></p>`;
+    $$('.nk').forEach(e=>e.onclick=()=>{state.sel=+e.dataset.i;render();});
+    $('#res').onclick=()=>{state.screen='held';render();};
+    $('#au').onchange=e=>state.auto=e.target.checked;
+    $('#deliv').onclick=()=>{state.screen='deliv';render();};
+  } else if(state.screen==='held'){
+    s.innerHTML=`<button class="backlink" id="bk">← Back</button><div class="kicker" style="margin:6px 4px 0">Reserved</div><div class="big">A full Navya is held for you at ${N.n}.</div><p class="muted" style="margin:0 4px">Held till 20:40 · ${N.d} km · ${N.open}</p>
+    <div class="code">${codeSVG()}</div><p class="muted num" style="text-align:center;margin:0">Pickup code NN-48219</p>
+    <div class="receipt"><div class="row"><span>Bring</span><b>your empty Navya</b></div><div class="row"><span>Pay at counter</span><b class="num">gas only</b></div><div class="row"><span>Expected time at counter</span><b class="num">≈ 2 min</b></div></div>
+    <button class="cta" id="sw">Simulate the swap at the counter</button>`;
+    $('#bk').onclick=()=>{state.screen='home';render();};
+    $('#sw').onclick=()=>{state.screen='done';render();};
+  } else if(state.screen==='done'){
+    s.innerHTML=`<div class="kicker" style="margin:14px 4px 0;color:var(--ok)">Swapped</div><div class="big">Done in 1 min 52 s. Your kitchen is good for ~38 days.</div>
+    <div class="mine" style="margin-top:12px">${cylSVG(1)}<div><div class="lbl">New Navya</div><div class="days num" style="font-size:22px">NV-10-7731</div><div class="why">Sealed at HPCL plant · seal intact · tare checked</div></div></div>
+    <div class="receipt"><div class="row"><span>Gas, 10 kg</span><b class="num">city free-trade price</b></div><div class="row"><span>Cylinder</span><b>exchanged, no charge</b></div><div class="row"><span>Credited to</span><b>Sri Lakshmi HP Gas (distributor of record)</b></div><div class="row"><span>Next reminder</span><b class="num">in ~35 days</b></div></div>
+    <button class="cta ghost" id="again">Back to home</button>`;
+    $('#again').onclick=()=>{state.screen='home';state.days=38;render();};
+  } else if(state.screen==='deliv'){
+    s.innerHTML=`<button class="backlink" id="bk">← Back</button><div class="big">Home delivery stays one tap away.</div><p class="muted" style="margin:0 4px">Same order, fulfilled by your territory distributor, which HPCL aims to deliver within 90 minutes. Nukkad doesn't replace delivery; it takes the trips customers would happily walk for.</p><button class="cta" id="bk2">Back to home</button>`;
+    $('#bk').onclick=$('#bk2').onclick=()=>{state.screen='home';render();};
+  }
+}
+function codeSVG(){ // decorative pickup-code glyph (not a scannable QR)
+  let r=''; let s2=48219; const R=()=>{s2=(s2*9301+49297)%233280;return s2/233280;};
+  for(let y=0;y<15;y++)for(let x=0;x<15;x++){const corner=(x<4&&y<4)||(x>10&&y<4)||(x<4&&y>10); if(corner) continue; if(R()>.5) r+=`<rect x="${x*12}" y="${y*12}" width="11" height="11" rx="2" fill="#0E1B2C"/>`;}
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="44" height="44" rx="8" fill="none" stroke="#0E1B2C" stroke-width="7"/><rect x="${x+14}" y="${y+14}" width="16" height="16" rx="3" fill="#D7262C"/>`;
+  return `<svg width="180" height="180" viewBox="0 0 180 180" aria-label="Pickup code (illustration)">${r}${fin(2,2)}${fin(134,2)}${fin(2,134)}</svg>`;
+}
+render();
+setInterval(()=>{const d=new Date();$('#sclock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');},15000);
+
+/* ---------- 02 counter ---------- */
+let rack=Array.from({length:10},(_,i)=>i<6?'full':'empty');
+const ids=['NV-10-7731','NV-10-7745','NV-10-7802','NV-10-7810','NV-10-7826','NV-10-7840','NV-10-6619','NV-10-6630','NV-10-6702','NV-10-6711'];
+function drawRack(fl){
+  $('#rack').innerHTML=rack.map((s,i)=>`<div class="cyl ${s==='full'?'':'out'} ${fl===i?'flash':''}"><div class="lv" style="height:${s==='full'?78:6}%"></div><span class="id">${ids[i].slice(-4)}</span></div>`).join('');
+  const f=rack.filter(x=>x==='full').length; $('#stockTxt').textContent=`${f} / 10 full`;
+  $('#restock').classList.toggle('on',f<=4);
+}
+drawRack();
+const steps=['Scan pickup code','Scan empty cylinder','Weigh empty','Hand over full'];
+let step=0, swaps=23, credit=0; const times=['0:09','0:31','0:47','1:52'];
+const ledger=$('#ledger'); const logL=(t,a,b)=>{ledger.insertAdjacentHTML('afterbegin',`<div><span>${t}</span><span>${a}</span><span>${b}</span></div>`);};
+$('#nextStep').onclick=()=>{
+  const li=$$('#flow li');
+  li[step].classList.remove('now'); li[step].classList.add('done'); li[step].lastElementChild.textContent=times[step];
+  if(step===1) logL('20:31','Empty NV-10-6630 received','seal ok');
+  if(step===2) logL('20:31','Tare 11.4 kg','within range');
+  if(step===3){
+    const i=rack.indexOf('full'); rack[i]='empty'; drawRack(i);
+    swaps++; credit+=1; $('#cSw').textContent=swaps; $('#cEarn').textContent='₹'+(credit*51)+'*';
+    logL('20:32',`Full ${ids[i]} handed over`,'swap closed');
+    $('#swapDone').innerHTML=`Swap closed in 1 min 52 s. Gas charged to HP Pay; swap credited to the distributor of record. <span class="muted">*₹51 per swap = the regulated domestic distributor commission (₹73.08 per 14.2 kg, PPAC) pro-rated to 10 kg. Navya's actual split is HPCL's call.</span>`;
+    $('#swapDone').classList.add('on');
+    $('#nextStep').disabled=true; return;
+  }
+  step++; li[step].classList.add('now'); $('#nextStep').textContent=steps[step];
+};
+$('#resetSwap').onclick=()=>{step=0;$$('#flow li').forEach((l,i)=>{l.className=i?'':'now';l.lastElementChild.textContent='—';});$('#nextStep').textContent=steps[0];$('#nextStep').disabled=false;$('#swapDone').classList.remove('on');};
+
+/* ---------- 03 tower ---------- */
+const svg=$('#map'); const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+// corridor lines (stylised, not to scale)
+const OMR=[[160,60],[160,120],[180,170],[220,215],[260,260],[300,305],[340,350],[370,400],[400,460]];
+const GST=[[600,60],[600,130],[585,190],[560,250],[540,300],[520,350],[505,405],[490,465]];
+const LINK=[[370,400],[380,420],[440,430],[505,405]];
+const path=pts=>'M'+pts.map(p=>p.join(' ')).join(' L ');
+el('path',{d:path(OMR),stroke:'#D9D8D0','stroke-width':16,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+el('path',{d:path(GST),stroke:'#D9D8D0','stroke-width':16,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'});
+el('path',{d:path(LINK),stroke:'#E8E7E0','stroke-width':10,fill:'none','stroke-linecap':'round'});
+const lbl=(x,y,t,o={})=>{const e=el('text',Object.assign({x,y,'font-family':'Archivo','font-size':12.5,fill:'#3C4A5C','font-stretch':'88%',stroke:'#fff','stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},o));e.textContent=t;return e;};
+lbl(110,40,'OMR (IT corridor)',{'font-weight':700,fill:'#0E1B2C','font-size':13.5});
+lbl(560,40,'GST Road (colleges, new towns)',{'font-weight':700,fill:'#0E1B2C','font-size':13.5});
+const places=[[160,60,'Thoraipakkam'],[180,170,'Karapakkam'],[260,260,'Sholinganallur'],[340,350,'Navalur'],[400,460,'Kelambakkam'],[600,60,'Tambaram'],[585,190,'Vandalur'],[540,300,'Guduvanchery'],[505,405,'Potheri'],[490,465,'Maraimalai Nagar']];
+places.forEach(([x,y,t])=>lbl(x+(x<450?-52:52),y+4,t,{'text-anchor':x<450?'end':'start'}));
+// nodes
+const nodes=[]; const along=(pts,n)=>{const out=[];for(let i=0;i<n;i++){const t=(i+.5)/n*(pts.length-1);const a=Math.floor(t),f=t-a;const p=pts[a],q=pts[Math.min(a+1,pts.length-1)];out.push([p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f]);}return out;};
+const dep=[[220,215],[400,460],[585,190],[505,405]];
+[...along(OMR,12).map(p=>[...p,0]),...along(GST,12).map(p=>[...p,1])].forEach(([x,y,c],i)=>{
+  const off=(i%2?1:-1)*(c?26:24); const nx=x+off, ny=y;
+  const n={x:nx,y:ny,full:4+Math.floor(rnd()*7),dem:.6+rnd()*1.4,dep:c?(y<300?2:3):(y<330?0:1),out:0,pending:false};
+  el('line',{x1:x,y1:y,x2:nx,y2:ny,stroke:'#C9C8BF','stroke-width':1.2});
+  n.ring=el('circle',{cx:nx,cy:ny,r:11,fill:'#fff',stroke:'#2E7D4F','stroke-width':3.5});
+  n.t=el('text',{x:nx,y:ny+4,'text-anchor':'middle','font-family':'Plex Mono','font-size':10.5,fill:'#0E1B2C'}); nodes.push(n);
+});
+dep.forEach(([x,y],i)=>{el('rect',{x:x-9,y:y-9,width:18,height:18,rx:3,fill:'#1F4FA8'}); });
+const vans=[];
+function paint(){nodes.forEach(n=>{const c=n.full>=6?'#2E7D4F':n.full>=3?'#F0A53A':'#D7262C';n.ring.setAttribute('stroke',c);n.t.textContent=n.full;});}
+paint();
+let T=6*60, timer=null, sw=0, outMin=0, runs=0, flags=0; const ev=$('#events');
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const addEv=(cls,tag,txt)=>{ if(ev.querySelector('.muted')) ev.innerHTML=''; ev.insertAdjacentHTML('afterbegin',`<div class="al"><span class="t">${hhmm(T)}</span><span><span class="tagk ${cls}">${tag}</span>${txt}</span></div>`); if(ev.children.length>60) ev.lastElementChild.remove(); };
+const curve=m=>{const h=m/60; return .25+Math.exp(-((h-8.5)**2)/2.2)*1.1+Math.exp(-((h-19.5)**2)/3)*1.35;};
+function tick(){
+  for(let k=0;k<5;k++){
+    T+=1; if(T>=23*60){stop();addEv('b','Day','Day closed. Nightly plan: '+nodes.filter(n=>n.full<6).length+' nukkads topped up before 06:00.');return;}
+    nodes.forEach((n,i)=>{
+      if(rnd()<n.dem*curve(T)*0.016){ if(n.full>0){n.full--;sw++; if(rnd()<0.004){flags++;addEv('r','Integrity',`Seal mismatch on an empty at nukkad ${i+1}. Cylinder quarantined for plant check.`);} } else {outMin++;} }
+      if(n.full<=4 && !n.pending){n.pending=true;runs++;const d=dep[n.dep];addEv('a','Milk-run',`Nukkad ${i+1} at ${n.full} full. Van dispatched from godown ${n.dep+1}.`);
+        const v=el('circle',{cx:d[0],cy:d[1],r:6,fill:'#0E1B2C'}); vans.push({v,from:d,n,t:0});}
+      if(n.full===0 && rnd()<0.02) outMin+=0;
+    });
+    vans.forEach(o=>{o.t+=1/40; const x=o.from[0]+(o.n.x-o.from[0])*Math.min(o.t,1), y=o.from[1]+(o.n.y-o.from[1])*Math.min(o.t,1); o.v.setAttribute('cx',x);o.v.setAttribute('cy',y);
+      if(o.t>=1&&!o.done){o.done=true;o.n.full=10;o.n.pending=false;o.v.remove();addEv('g','Restocked',`Nukkad ${nodes.indexOf(o.n)+1} back to 10 full; empties returned to godown ${o.n.dep+1}.`);}});
+    for(let i=vans.length-1;i>=0;i--) if(vans[i].done) vans.splice(i,1);
+  }
+  if(T%180===0) addEv('b','Radar',`Refill Radar placed ${40+Math.floor(rnd()*30)} reservations for customers due in the next 48 h.`);
+  paint(); $('#tclock').textContent=hhmm(T); $('#kSw').textContent=sw; $('#kOut').textContent=outMin+' min'; $('#kRun').textContent=runs; $('#kFlag').textContent=flags;
+}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Replay the day';}
+$('#play').onclick=()=>{ if(timer){stop();return;} if(T>=23*60){T=6*60;sw=0;outMin=0;runs=0;flags=0;nodes.forEach(n=>{n.full=4+Math.floor(rnd()*7);n.pending=false;});ev.innerHTML='';}
+  $('#play').textContent='Pause'; timer=setInterval(tick,90); };
+
+/* ---------- 04 math ---------- */
+const HP_POINTS=25245+6394, HP_DAILY=43282000/38, CYL=2724;
+function calc(){
+  const K=+$('#sK').value*1e5, R=+$('#sR').value, W=+$('#sW').value/100, S=+$('#sS').value, F=+$('#sF').value;
+  $('#lK').textContent=fmtL(K); $('#lR').textContent=R; $('#lW').textContent=Math.round(W*100)+'%'; $('#lS').textContent=S; $('#lF').textContent=F;
+  const day=K*R/365, walk=day*W, home=day-walk, nodes=Math.ceil(walk/S), cap=nodes*F*CYL;
+  const abs=Math.min(HP_POINTS*S*365/(K*R),1); $('#oAbs').textContent=Math.round(abs*100)+'%';
+  $('#oAbsP').textContent=`of all refills, if each of HPCL's ${HP_POINTS.toLocaleString('en-IN')} outlets and distributors does ${S} swaps a day.${abs>=1?' Every refill could be walk-in.':''}`;
+  $('#oDay').textContent=fmtL(day); $('#oDayP').textContent=`${fmtL(K)} kitchens × ${R} refills ÷ 365 days.`;
+  const load=home/HP_DAILY*100; $('#oLoad').textContent=load.toFixed(1)+'%';
+  $('#oLoadP').textContent=`${fmtL(home)} home deliveries a day, on top of HPCL's ≈${fmtL(HP_DAILY)} domestic deliveries a day (May–Jun 2026). With no walk-in at all it would be ${(day/HP_DAILY*100).toFixed(1)}%.`;
+  $('#bLoad').style.width=Math.min(load*2.5,100)+'%';
+  $('#oNodes').textContent=nodes.toLocaleString('en-IN'); $('#oNodesP').textContent=`${(nodes/HP_POINTS*100).toFixed(0)}% of HPCL's ${HP_POINTS.toLocaleString('en-IN')} existing fuel outlets and LPG distributors. No new real estate needed.`;
+  $('#bNodes').style.width=Math.min(nodes/HP_POINTS*100,100)+'%';
+  $('#oCap').textContent=cap>=1e7?'₹'+(cap/1e7).toFixed(0)+' cr':inr(cap); $('#oCapP').textContent=`${(nodes*F).toLocaleString('en-IN')} spare cylinders at ≈₹2,724 each (HPCL's 2026 tender price). Customers already own their home cylinder outright.`;
+  $('#formula').innerHTML=`refills/day = kitchens × refills ÷ 365 = <em>${fmtL(day)}</em><br>walk-in/day = refills/day × walk-in share = <em>${fmtL(walk)}</em><br>nukkads = walk-in/day ÷ swaps per nukkad = <em>${nodes.toLocaleString('en-IN')}</em><br>float capital = nukkads × spare cylinders × ₹2,724 = <em>${cap>=1e7?'₹'+(cap/1e7).toFixed(0)+' crore':inr(cap)}</em>`;
+}
+['#sK','#sR','#sW','#sS','#sF'].forEach(s=>$(s).addEventListener('input',calc)); calc();
+})();
+</script>
+</body>
+</html>

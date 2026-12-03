@@ -1,6 +1,6 @@
 # Sources
 
-All accessed 2–3 December 2026. Figures marked *estimate* are the team's own calculation.
+All accessed 2–3 December 2026. Figures marked *calculation* or *assumption* are the team's own.
 
 | Figure | Source |
 | --- | --- |
@@ -20,5 +20,12 @@ All accessed 2–3 December 2026. Figures marked *estimate* are the team's own c
 | HPCL delivered 432.82 lakh domestic cylinders, 1 May–7 Jun 2026 (≈11.4 lakh a day) | [PSU Watch, 8 Jun 2026](https://psuwatch.com/newsupdates/hpcl-ensures-uninterrupted-lpg-supply-to-913-crore-customers-amid-global-supply-disruptions) |
 | Domestic LPG under-recovery ₹510 per cylinder, Q1 FY27 | [PSU Watch, 29 Jul 2026](https://psuwatch.com/newsupdates/lpg-under-recovery-on-cylinders-narrowed-to-rs-490-in-july-from-rs-680-in-june-hpcl-cmd) |
 | 1.4 lakh composite cylinders for ₹38.14 crore (≈₹2,724 each) | [Indian Chemical News, 21 Jul 2026](https://www.indianchemicalnews.com/gas/time-technoplast-bags-rs-3814-crore-hpcl-order-for-14-lakh-composite-lpg-cylinders-31179) |
-| 3 to 9 refills a year for a 10 kg cylinder | *estimate* from PPAC household consumption ([LPG Profile, 1 Jan 2024](https://ppac.gov.in/uploads/whatsnew/1708084478_LPG_Profile_Report_1_1_2024%20_Web.pdf)) |
-| ≈9,100 nukkads; 29% of 31,639; ≈₹25 crore rack stock | *estimate*, base case in the prototype calculator |
+| Ujjwala homes used 4.71 × 14.2 kg cylinders a year in FY 2025-26 (Lok Sabha reply) | [ThePrint, 24 Jul 2026](https://theprint.in/economy/govt-says-86-6-ujjwala-households-now-use-lpg-as-primary-fuel-defends-9-to-4-refills-subsidy-cut/2995543/) |
+| Non-Ujjwala homes steady at 6–7 cylinders a year | Crisil Ratings, via [IANS/Free Press Journal, 26 Nov 2025](https://www.freepressjournal.in/business/indias-lpg-consumption-soars-44-since-2017-import-dependence-remains-high) |
+| 6.7 to 9.9 refills a year for a 10 kg main cylinder | *calculation*: 4.71 × 14.2 ÷ 10 = 6.7; 7 × 14.2 ÷ 10 = 9.9 |
+| 25,605 LPG distributorships in India (1 Mar 2026) | [IANS, 16 Mar 2026](https://ianslive.in/25605-lpg-distributorships-in-india-17677-in-rural-areas-govt--20260316143435) |
+| ≈2.6 counter sales a day per distributorship in the April 2026 rush | *calculation*: 17.25 lakh ÷ 26 days ÷ 25,605 |
+| ≈45% of refills could be walk-in across HPCL's 31,639 points | *calculation*: 31,639 × 2.6 ÷ (1 crore × 6.7 ÷ 365) |
+| Distributor commission ₹73.08 per 14.2 kg, ₹36.54 per 5 kg, since 4 Oct 2023 | [PPAC](https://ppac.gov.in/dealers-distributors-commission-on-petrol-diesel-pds-kerosene-domestic-lpg/dealers-commission-on-petrol-and-diesel) |
+| ≈₹51 per 10 kg swap | *calculation*: ₹73.08 × 10 ÷ 14.2; Navya's actual split is HPCL's call |
+| Share of kitchens that would choose walk-in (40% in the calculator) | *assumption*, being measured with the [field kit](field/) |

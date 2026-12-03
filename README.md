@@ -13,7 +13,7 @@ HP Power Lab 3.0, Round 2 · Track: **HP NAVYA: The 100X Growth Challenge**
 
 ## The problem we identified
 
-HPCL wants HP Navya, its 10 kg composite free-trade LPG cylinder, to grow from 1 lakh to 1 crore kitchens in five years. Selling the cylinder is the first step. 100X depends on the **refill**: 1 crore kitchens refilling 3 to 9 times a year is 0.8 to 2.5 lakh refills a day.
+HPCL wants HP Navya, its 10 kg composite free-trade LPG cylinder, to grow from 1 lakh to 1 crore kitchens in five years. Selling the cylinder is the first step. 100X depends on the **refill**: as a family's main cylinder a 10 kg Navya needs 6.7 to 9.9 refills a year (Ujjwala homes use 4.71 × 14.2 kg a year, other homes 6 to 7), so 1 crore kitchens means 1.8 to 2.7 lakh refills a day.
 
 - **The door is open.** About 3.1 crore consumers had not completed biometric Aadhaar authentication by 19 Sep 2026, which subsidised refills need from 1 Oct. 17.25 lakh 5 kg free-trade cylinders sold in 26 days of the 2026 crisis, ID only.
 - **The cylinder is no longer the moat.** IOCL's Indane XTRALITE NOW is a comparable 10 kg composite at a comparable price, with refills at select outlets, kiranas and supermarkets and 4-hour delivery. IOCL has 42,000+ fuel outlets against HPCL's 25,245.
@@ -27,7 +27,7 @@ HPCL wants HP Navya, its 10 kg composite free-trade LPG cylinder, to grow from 1
 4. **Distributor of record**: every swap in a territory is credited to its distributor, so walk-in stops taking his delivery income and he becomes the restocker.
 5. **Milk-run restock** when a rack falls to 4 full, planned from a city control tower that tracks each cylinder's QR identity.
 
-**Does it fit?** Base case: 1 crore kitchens × 5 refills × 40% walk-in ÷ 365 ÷ 6 swaps a day ≈ 9,100 nukkads, or 29% of HPCL's 31,639 fuel outlets and LPG distributors. Spare rack stock ≈ 91,000 cylinders × ₹2,724 ≈ ₹25 crore. The calculator in the prototype shows the whole range.
+**Does it fit?** Yes, inside the network HPCL already owns. In the April 2026 5 kg rush, distributorships ran about 2.6 counter sales a day each (17.25 lakh in 26 days ÷ 25,605). At that pace HPCL's 31,639 fuel outlets and LPG distributors can serve ≈45% of 1 crore kitchens' refills (6.7 a year) as walk-in swaps. A swap at the regulated distributor commission, pro-rated to 10 kg, is worth ≈₹51 to the distributor. How many kitchens *choose* walk-in is the one number not yet measured; the [field kit](field/) measures it.
 
 **Pilot:** 90 days on Chennai's OMR–GST corridor (IT parks, colleges, migrant workers) with 50 HP outlets, 10 distributors and 20 appointed kiranas.
 
@@ -36,8 +36,12 @@ HPCL wants HP Navya, its 10 kg composite free-trade LPG cylinder, to grow from 1
 | Path | What it is |
 | --- | --- |
 | `index.html` | The working prototype: customer app, nukkad counter, city control tower (live simulated day), and the 100X calculator. One self-contained file. |
-| `deck/vortexxx_HP-NAVYA_Round2.pptx` | Round 2 submission deck on HPCL's template |
+| `deck/vortexxx_HP-NAVYA_Round2_2slides.pptx` | Round 2 deck, **2 slides** (problem; direction), team and track in each header. Submit this one unless HPCL confirms the cover slide doesn't count. |
+| `deck/vortexxx_HP-NAVYA_Round2.pptx` | Same content with HPCL's cover slide in front (3 slides) |
 | `video/vortexxx_HP-NAVYA_video.mp4` | 2-minute video pitch |
+| `record/` | [Voice recorder](https://raktimchandra.github.io/navya-nukkad/record/): record the narration scene by scene in your own voice, on a phone or laptop |
+| `field/` | Field kit: Google Forms generator (consumer survey + outlet tally), analysis script, visit plan |
+| `tools/` | Scripts that build the deck and the video (template and voice models not included) |
 | `SOURCES.md` | Every external figure with its source |
 
 Run the prototype locally by opening `index.html` in any browser. No build step and no network calls.

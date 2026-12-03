@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:M;src:url(plex.woff2) format("woff2");font-weight:500}
+:root{--ink:#0E1B2C;--ink2:#3C4A5C;--ink3:#6B7684;--paper:#F4F3EE;--red:#D7262C;--blue:#1F4FA8;--gas:#F0A53A;--ok:#2E7D4F}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:A,sans-serif;-webkit-font-smoothing:antialiased}
+#s{position:absolute;inset:0}
+.ink{background:var(--ink);color:#fff}.paper{background:var(--paper);color:var(--ink)}
+.abs{position:absolute}
+.h1{font-size:96px;font-weight:800;font-stretch:76%;line-height:1.02;letter-spacing:-.01em}
+.h2{font-size:64px;font-weight:780;font-stretch:78%;line-height:1.05}
+.lab{font-size:30px;color:var(--ink2);font-stretch:92%}
+.big{font-size:150px;font-weight:820;font-stretch:72%;line-height:1}
+.mono{font-family:M,monospace}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 24px 60px -30px rgba(14,27,44,.35)}
+.tag{display:inline-block;font-size:24px;font-weight:650;padding:8px 16px;border-radius:10px}
+.src{position:absolute;left:120px;top:1000px;font-size:19px;color:var(--ink3);display:none}
+.ink .src{color:#8FA0B5}
+#cap{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:1500px;text-align:center;font-size:36px;line-height:1.3;font-weight:560;color:#fff;background:rgba(14,27,44,.82);padding:12px 26px;border-radius:14px;font-stretch:94%}
+#cap:empty{display:none}
+</style></head>
+<body><div id="s"></div><div id="cap"></div>
+<script>
+const S=document.getElementById('s'), CAP=document.getElementById('cap');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const inout=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ap=(t,t0,d=.6)=>ease((t-t0)/d);           // appear progress
+const fade=(t,t0,d=.6,dy=30)=>{const p=ap(t,t0,d);return `opacity:${p};transform:translateY(${(1-p)*dy}px)`};
+const num=(v)=>Math.round(v).toLocaleString('en-IN');
+function cyl(x,y,w,level,{wall='#9FB0C5',fill='#F0A53A',cap='#D7262C',glass='rgba(255,255,255,.07)'}={}){
+  const h=w*1.48, r=w*.16, lv=cl(level);
+  return `<svg class="abs" style="left:${x}px;top:${y}px" width="${w}" height="${h+w*.14}" viewBox="0 0 100 162">
+  <defs><clipPath id="c${x}${y}"><path d="M14 22h72a10 10 0 0 1 10 10v108a18 18 0 0 1-18 18H22A18 18 0 0 1 4 140V32a10 10 0 0 1 10-10Z"/></clipPath></defs>
+  <rect x="34" y="2" width="32" height="14" rx="4" fill="${cap}"/>
+  <path d="M14 22h72a10 10 0 0 1 10 10v108a18 18 0 0 1-18 18H22A18 18 0 0 1 4 140V32a10 10 0 0 1 10-10Z" fill="${glass}" stroke="${wall}" stroke-width="2.5"/>
+  <g clip-path="url(#c${x}${y})"><rect x="0" y="${158-130*lv}" width="100" height="${130*lv}" fill="${fill}"/><rect x="0" y="22" width="100" height="16" fill="${cap}"/>
+  <rect x="0" y="${158-130*lv}" width="100" height="3" fill="#FFD48A" opacity=".8"/></g></svg>`;
+}
+const SC={
+s01(t){
+  // refill cycle counter
+  const cyc=Math.floor(t/1.15)%9, ph=(t%1.15)/1.15;
+  const lv = t<6.5 ? (ph<.8? 1-ph/.8*.92 : .08+((ph-.8)/.2)*.92) : 1-cl((t-6.5)/4)*.85;
+  const n = t<6.5 ? cyc+1 : 9;
+  return `<div class="ink" style="position:absolute;inset:0">
+   ${cyl(260,170,330,lv)}
+   <div class="abs mono" style="left:270px;top:760px;font-size:30px;color:#9FB0C5;${fade(t,.3)}">refill <span style="color:#fff;font-size:44px">${n}</span> of ~9 a year</div>
+   <div class="abs" style="left:760px;top:190px;width:1040px">
+     <div class="lab" style="color:#9FB0C5;${fade(t,.2)}">HPCL's goal for HP Navya, in 5 years</div>
+     <div class="h1" style="margin-top:14px;${fade(t,.5)}">1 lakh <span style="color:#F0A53A">→</span> 1 crore kitchens</div>
+     <div class="h2" style="margin-top:60px;color:#C9D3DF;${fade(t,3.6)}">Selling the cylinder is the easy part.</div>
+     <div class="h2" style="margin-top:22px;${fade(t,6.4)}">The real test is the <span style="color:#FF6B6B">second refill.</span></div>
+     <div class="h2" style="margin-top:10px;${fade(t,8.6)}">And the ninth.</div>
+   </div></div>`;
+},
+s02(t){
+  const a=ap(t,1.2,2.2), b=ap(t,6.2,2.2);
+  return `<div class="paper" style="position:absolute;inset:0">
+   <div class="abs" style="left:120px;top:110px"><div class="lab" style="${fade(t,.1)}">1 · The door is open</div><div class="h2" style="margin-top:8px;${fade(t,.3)}">Demand already sits outside the subsidy system</div></div>
+   <div class="card" style="left:120px;top:330px;width:800px;height:460px;padding:46px;${fade(t,1)}">
+     <div class="big" style="color:var(--red)">≈${(3.1*a).toFixed(1)} crore</div>
+     <div class="lab" style="margin-top:24px;font-size:32px;color:var(--ink)">consumers (as of 19 Sep 2026) need biometric Aadhaar authentication for subsidised refills from 1 Oct; meanwhile they may buy 5 or 10 kg cylinders at market price.</div></div>
+   <div class="card" style="left:1000px;top:330px;width:800px;height:460px;padding:46px;${fade(t,6)}">
+     <div class="big" style="color:var(--blue)">${(17.25*b).toFixed(2)} lakh</div>
+     <div class="lab" style="margin-top:24px;font-size:32px;color:var(--ink)">5 kg free-trade cylinders sold in 26 days of the 2026 crisis, ID only, no address proof, across all public-sector oil companies.</div></div>
+   <div class="src">ThePrint, Sep 2026 (27.43 crore of the base authenticated, 89.9%); Tribune/ANI, 18 Apr 2026; Business Today, 25 Sep 2026</div></div>`;
+},
+s03(t){
+  const g=ap(t,8.2,2.4);
+  return `<div class="paper" style="position:absolute;inset:0">
+   <div class="abs" style="left:120px;top:110px"><div class="lab" style="${fade(t,.1)}">2 · The cylinder is no longer the moat</div><div class="h2" style="margin-top:8px;${fade(t,.3)}">A comparable 10 kg composite, at a comparable price</div></div>
+   <div class="card" style="left:120px;top:320px;width:820px;height:360px;padding:40px;${fade(t,1.2)}">
+     ${cyl(46,52,170,.8,{wall:'#C9C8BF',glass:'#F7F6F1'})}
+     <div class="abs" style="left:280px;top:60px"><div style="font-size:44px;font-weight:750">HP Navya</div><div class="mono" style="font-size:56px;margin-top:20px">₹3,186</div><div class="lab" style="margin-top:12px">cylinder, outright · HPCL, Sep 2026</div></div></div>
+   <div class="card" style="left:980px;top:320px;width:820px;height:360px;padding:40px;${fade(t,3)}">
+     ${cyl(46,52,170,.8,{wall:'#C9C8BF',glass:'#F7F6F1',cap:'#E46C0A'})}
+     <div class="abs" style="left:280px;top:60px"><div style="font-size:44px;font-weight:750">Indane XTRALITE NOW</div><div class="mono" style="font-size:56px;margin-top:20px">₹2,700 + GST</div><div class="lab" style="margin-top:12px">refills at select IOCL outlets and kiranas · 4-hour delivery</div></div></div>
+   <div class="abs" style="left:120px;top:740px;width:1680px;${fade(t,7.8)}">
+     <div class="lab" style="color:var(--ink)">Fuel outlets</div>
+     <div style="display:flex;align-items:center;gap:24px;margin-top:14px"><div style="width:220px;font-size:28px;font-weight:650">IndianOil</div><div style="height:38px;width:${1180*g}px;background:#E46C0A;border-radius:8px"></div><div class="mono" style="font-size:32px">42,000+</div></div>
+     <div style="display:flex;align-items:center;gap:24px;margin-top:12px"><div style="width:220px;font-size:28px;font-weight:650">HPCL</div><div style="height:38px;width:${1180*25245/42000*g}px;background:var(--blue);border-radius:8px"></div><div class="mono" style="font-size:32px">25,245</div></div></div>
+   <div class="src">HPCL Navya page; IOCL XtraLite NOW page (Oct 2026 price); IndianOil Annual Report 2025-26; HPCL Q2 FY27 release</div></div>`;
+},
+s04(t){
+  const lineP=ap(t,.8,2.2);
+  const breaks=[
+   ['Stock is invisible','No way to see which outlet has a full cylinder.',5.2],
+   ['About 10 per outlet','The licence-free limit is 100 kg per sales room, and nothing triggers a restock.',8.2],
+   ['Distributor earns on delivery','A walk-in swap may take his income, so nobody pushes it.',11.0]];
+  return `<div class="paper" style="position:absolute;inset:0">
+   <div class="abs" style="left:120px;top:110px"><div class="lab" style="${fade(t,.1)}">3 · Walk-in is legal, yet small</div><div class="h2" style="margin-top:8px;${fade(t,.3)}">5 kg cylinders at petrol pumps since Nov 2013</div></div>
+   <div class="abs" style="left:120px;top:330px;width:1680px;height:6px;background:#D9D8D0;border-radius:3px"></div>
+   <div class="abs" style="left:120px;top:330px;width:${1680*lineP}px;height:6px;background:var(--ink);border-radius:3px"></div>
+   <div class="abs mono" style="left:120px;top:356px;font-size:30px">2013</div><div class="abs mono" style="left:1700px;top:356px;font-size:30px;${fade(t,2.6)}">2026</div>
+   <div class="abs" style="left:620px;top:352px;font-size:30px;color:var(--ink2);${fade(t,2.2)}">IndianOil: <b class="mono" style="color:var(--red)">nearly 52 lakh</b> 5 kg cylinders sold by Dec 2020</div>
+   ${breaks.map(([h,b,t0],i)=>`<div class="card" style="left:${120+i*570}px;top:480px;width:540px;height:300px;padding:38px;${fade(t,t0)}">
+      <div class="mono" style="font-size:26px;color:var(--red)">break ${i+1}</div><div style="font-size:42px;font-weight:760;font-stretch:84%;margin-top:14px;line-height:1.1">${h}</div><div class="lab" style="margin-top:16px;font-size:29px">${b}</div></div>`).join('')}
+   <div class="src">Business Standard/PTI, 4 Nov 2013; IndianOil release, Dec 2020; PESO Gas Cylinder Rules 2016, r.44(c); our desk diagnosis, to be field-tested</div></div>`;
+},
+s05(t){
+  const sw=inout((t-1.8)/1.4), lift=Math.sin(Math.PI*cl((t-1.8)/1.4))*90;
+  const xe=600+sw*460, xf=1060-sw*460;
+  return `<div class="ink" style="position:absolute;inset:0">
+   ${cyl(xe,210-lift,240,.06)}${cyl(xf,210+lift*.2,240,1)}
+   <div class="abs mono" style="left:${xe+40}px;top:${600-lift}px;font-size:26px;color:#9FB0C5">empty</div>
+   <div class="abs mono" style="left:${xf+70}px;top:${600+lift*.2}px;font-size:26px;color:#F0A53A">full</div>
+   <div class="abs" style="left:0;right:0;top:680px;text-align:center">
+     <div class="h1" style="${fade(t,.2)}">Navya <span style="color:#FF5A5F">Nukkad</span></div>
+     <div class="h2" style="margin-top:6px;color:#F0A53A;${fade(t,2.2)}">Khaali do, bhara lo.</div></div></div>`;
+},
+s09(t){
+  const chip=(a,b,t0,red)=>`<div class="card" style="position:relative;padding:20px 28px;${fade(t,t0)}"><div class="mono" style="font-size:42px;${red?'color:var(--red)':''}">${a}</div><div class="lab" style="font-size:23px">${b}</div></div>`;
+  const row1=[['17.25 lakh','5 kg cylinders sold, Mar–Apr 2026',1.2],['÷ 26','days',1.9],['÷ 25,605','distributorships',2.6],['= 2.6','counter sales a day each',3.5,1]];
+  const row2=[['31,639','HPCL outlets + distributors',6.4],['× 2.6','swaps a day each',7.1],['÷ 1.8 lakh','refills a day: 1 crore kitchens × 6.7 a year',7.8]];
+  const r=ap(t,9.3,1.2);
+  return `<div class="paper" style="position:absolute;inset:0">
+   <div class="abs" style="left:120px;top:100px"><div class="lab" style="${fade(t,.1)}">Does it fit?</div><div class="h2" style="margin-top:8px;${fade(t,.3)}">Yes, inside the network HPCL already owns</div></div>
+   <div class="abs" style="left:120px;top:262px;display:flex;gap:18px;align-items:stretch">${row1.map(c=>chip(...c)).join('')}</div>
+   <div class="abs" style="left:120px;top:418px;display:flex;gap:18px;align-items:stretch">${row2.map(c=>chip(...c)).join('')}</div>
+   <div class="abs" style="left:120px;top:585px;${fade(t,9.2)}"><div class="big" style="color:var(--red);font-size:132px">≈${Math.round(45*r)}% walk-in</div>
+     <div class="lab" style="margin-top:14px;color:var(--ink);font-size:30px;${fade(t,10.4)}">of all refills, as 2-minute swaps at outlets HPCL already has. No new real estate.</div></div>
+  </div>`;
+},
+s10(t){
+  return `<div class="ink" style="position:absolute;inset:0">
+   <div class="abs" style="left:120px;top:140px;width:1100px">
+     <div class="lab" style="color:#9FB0C5;${fade(t,.1)}">90-day pilot</div>
+     <div class="h2" style="margin-top:10px;${fade(t,.3)}">Chennai's OMR–GST corridor: IT parks, colleges, migrant workers</div>
+     <div class="lab" style="margin-top:26px;color:#C9D3DF;font-size:32px;${fade(t,1.4)}">50 HP outlets · 10 distributors · 20 appointed kiranas<br>KPIs: refills per Navya per quarter, walk-in share, swap time, stock-outs, distributor income</div>
+     <div class="h1" style="margin-top:70px;font-size:88px;${fade(t,5.2)}">HP Navya, 100X.<br><span style="color:#F0A53A">One swap at a time.</span></div></div>
+   <div class="abs" style="left:1360px;top:200px;text-align:center;${fade(t,2.4)}"><div style="background:#fff;padding:20px;border-radius:24px"><img src="qr.png" width="360" height="360"></div><div class="lab" style="color:#fff;margin-top:18px">Try the working prototype</div></div>
+   <div class="abs" style="left:120px;top:830px;font-size:28px;color:#9FB0C5;${fade(t,7.2)}">Team vortexxx · Raktim Chandra, Nipun Dewangan, Pronov Mazumdar · SRMIST · HP Power Lab 3.0, track HP NAVYA</div></div>`;
+}};
+window.render=(id,t,cap)=>{S.innerHTML=SC[id](t);CAP.textContent=cap||'';};
+window.setCap=(c)=>{CAP.textContent=c||''};
+</script></body></html>

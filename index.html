@@ -173,6 +173,17 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 0 4
   .sources ol{columns:1}
   .note{margin-left:0}
 }
+@media (max-width:600px){
+  .tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:visible;padding-left:12px;padding-right:12px}
+  .tab{padding:11px 6px 9px;font-size:13.5px;text-align:center}
+  .cust>*,.counter>*,.tower>*,.math>*,.out>*,.lede>*{min-width:0}
+  .phone{width:100%;max-width:380px;height:720px;border-radius:36px;padding:9px}
+  .screen{border-radius:28px}
+  .mine{grid-template-columns:64px 1fr}
+  .mast .wrap{padding-top:16px;padding-bottom:12px;gap:12px}
+  .tower .row{flex-wrap:wrap;gap:8px}
+  .tower .row>.muted{flex-basis:100%}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -279,18 +290,19 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 0 4
 <section class="view" id="v4" role="tabpanel">
   <div class="lede">
     <div><div class="kicker">The 100X math</div><h2>The 100X network mostly exists already. HPCL owns it.</h2></div>
-    <p>Move the sliders. The defaults are our base case; inputs that come from a source are cited below. Across the whole range, the swap points fit inside HPCL's existing outlets and distributors, and the spare-cylinder float costs tens of crores, not thousands.</p>
+    <p>Move the sliders. Refill cadence and counter pace come from public data, cited below; the walk-in share is the one input still to be measured. At today's counter pace, HPCL's existing outlets and distributors can carry about 45% of refills as walk-in swaps, and the spare-cylinder float costs tens of crores, not thousands.</p>
   </div>
   <div class="math">
     <div class="ctrl">
       <label>Navya kitchens <span class="v num" id="lK"></span></label><input type="range" id="sK" min="1" max="100" step="1" value="100"><small>lakh households · HPCL's goal is 1 lakh → 1 crore in 5 years</small>
-      <label>Refills per kitchen per year <span class="v num" id="lR"></span></label><input type="range" id="sR" min="3" max="9" step="0.5" value="5"><small>10 kg each · a full-use family ≈ 9 (about 94 kg/yr); singles and backup users fewer</small>
-      <label>Share of refills done walk-in <span class="v num" id="lW"></span></label><input type="range" id="sW" min="0" max="80" step="5" value="40"><small>the rest stay home-delivered</small>
-      <label>Swaps per nukkad per day <span class="v num" id="lS"></span></label><input type="range" id="sS" min="2" max="20" step="1" value="6"><small>a 10-cylinder rack with one or two restocks a day</small>
+      <label>Refills per kitchen per year <span class="v num" id="lR"></span></label><input type="range" id="sR" min="3" max="10" step="0.1" value="6.7"><small>10 kg each · Ujjwala homes use 4.71 × 14.2 kg a year = 6.7 × 10 kg; other homes 6–7 × 14.2 kg = 8.5 to 9.9. Singles and backup users fewer.</small>
+      <label>Share of refills done walk-in <span class="v num" id="lW"></span></label><input type="range" id="sW" min="0" max="80" step="5" value="40"><small>not yet measured: our survey and the pilot measure it · the rest stay home-delivered</small>
+      <label>Swaps per nukkad per day <span class="v num" id="lS"></span></label><input type="range" id="sS" min="1" max="12" step="0.1" value="2.6"><small>2.6 = April 2026 5 kg rush: 17.25 lakh cylinders in 26 days across 25,605 distributorships · a 10-cylinder rack with daily restock allows more</small>
       <label>Spare cylinders per nukkad <span class="v num" id="lF"></span></label><input type="range" id="sF" min="4" max="10" step="1" value="10"><small>HPCL-owned float sitting in racks (≤10 under the PESO limit)</small>
     </div>
     <div class="out">
       <div class="o"><div class="k">Refills a day at target</div><div class="x num" id="oDay"></div><p id="oDayP"></p></div>
+      <div class="o"><div class="k">Walk-in HPCL can carry today</div><div class="x num" id="oAbs"></div><p id="oAbsP"></p></div>
       <div class="o"><div class="k">Added home-delivery load</div><div class="x num" id="oLoad"></div><p id="oLoadP"></p><div class="bar"><i class="r" id="bLoad"></i></div></div>
       <div class="o"><div class="k">Nukkads needed</div><div class="x num" id="oNodes"></div><p id="oNodesP"></p><div class="bar"><i id="bNodes"></i></div></div>
       <div class="o"><div class="k">HPCL float capital</div><div class="x num" id="oCap"></div><p id="oCapP"></p></div>
@@ -308,7 +320,10 @@ footer{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 0 4
     <li><a href="https://psuwatch.com/newsupdates/hpcl-ensures-uninterrupted-lpg-supply-to-913-crore-customers-amid-global-supply-disruptions">PSU Watch, 8 Jun 2026</a> — HPCL delivered 432.82 lakh domestic cylinders, 1 May–7 Jun 2026</li>
     <li><a href="https://www.business-standard.com/article/pti-stories/sale-of-5-kg-lpg-cylinders-allowed-at-pumps-across-nation-113110400721_1.html">Business Standard/PTI, 4 Nov 2013</a> — 5 kg free-trade LPG allowed at fuel pumps nationwide</li>
     <li><a href="https://www.indianchemicalnews.com/gas/time-technoplast-bags-rs-3814-crore-hpcl-order-for-14-lakh-composite-lpg-cylinders-31179">Indian Chemical News, 21 Jul 2026</a> — 1.4 lakh composite cylinders for ₹38.14 crore (≈₹2,724 each)</li>
-    <li><a href="https://ppac.gov.in/uploads/whatsnew/1708084478_LPG_Profile_Report_1_1_2024%20_Web.pdf">PPAC, LPG Profile, 1 Jan 2024</a> — residential consumption split used for the per-household range</li>
+    <li><a href="https://theprint.in/economy/govt-says-86-6-ujjwala-households-now-use-lpg-as-primary-fuel-defends-9-to-4-refills-subsidy-cut/2995543/">ThePrint, 24 Jul 2026</a> — Lok Sabha reply: Ujjwala homes used 4.71 × 14.2 kg cylinders a year in FY 2025-26</li>
+    <li><a href="https://www.freepressjournal.in/business/indias-lpg-consumption-soars-44-since-2017-import-dependence-remains-high">Crisil Ratings via IANS/Free Press Journal, 26 Nov 2025</a> — non-Ujjwala homes steady at 6–7 cylinders a year</li>
+    <li><a href="https://ppac.gov.in/dealers-distributors-commission-on-petrol-diesel-pds-kerosene-domestic-lpg/dealers-commission-on-petrol-and-diesel">PPAC, distributor commission on domestic LPG</a> — ₹73.08 per 14.2 kg and ₹36.54 per 5 kg since 4 Oct 2023</li>
+    <li><a href="https://ianslive.in/25605-lpg-distributorships-in-india-17677-in-rural-areas-govt--20260316143435">IANS, 16 Mar 2026</a> — 25,605 LPG distributorships in India (all public-sector oil companies)</li>
     <li><a href="https://www.tribuneindia.com/news/business/over-17-25-lakh-5-kg-lpg-cylinders-sold-since-march-23-amid-supply-push-govt/">Tribune/ANI, 18 Apr 2026</a> — 17.25 lakh 5 kg free-trade cylinders sold since 23 Mar 2026</li>
   </ol>
 </div>
@@ -400,9 +415,9 @@ $('#nextStep').onclick=()=>{
   if(step===2) logL('20:31','Tare 11.4 kg','within range');
   if(step===3){
     const i=rack.indexOf('full'); rack[i]='empty'; drawRack(i);
-    swaps++; credit+=1; $('#cSw').textContent=swaps; $('#cEarn').textContent='₹'+(credit*35)+'*';
+    swaps++; credit+=1; $('#cSw').textContent=swaps; $('#cEarn').textContent='₹'+(credit*51)+'*';
     logL('20:32',`Full ${ids[i]} handed over`,'swap closed');
-    $('#swapDone').innerHTML=`Swap closed in 1 min 52 s. Gas charged to HP Pay; swap credited to the distributor of record. <span class="muted">*₹35 per swap is an illustrative split, to be set by HPCL.</span>`;
+    $('#swapDone').innerHTML=`Swap closed in 1 min 52 s. Gas charged to HP Pay; swap credited to the distributor of record. <span class="muted">*₹51 per swap = the regulated domestic distributor commission (₹73.08 per 14.2 kg, PPAC) pro-rated to 10 kg. Navya's actual split is HPCL's call.</span>`;
     $('#swapDone').classList.add('on');
     $('#nextStep').disabled=true; return;
   }
@@ -470,6 +485,8 @@ function calc(){
   const K=+$('#sK').value*1e5, R=+$('#sR').value, W=+$('#sW').value/100, S=+$('#sS').value, F=+$('#sF').value;
   $('#lK').textContent=fmtL(K); $('#lR').textContent=R; $('#lW').textContent=Math.round(W*100)+'%'; $('#lS').textContent=S; $('#lF').textContent=F;
   const day=K*R/365, walk=day*W, home=day-walk, nodes=Math.ceil(walk/S), cap=nodes*F*CYL;
+  const abs=Math.min(HP_POINTS*S*365/(K*R),1); $('#oAbs').textContent=Math.round(abs*100)+'%';
+  $('#oAbsP').textContent=`of all refills, if each of HPCL's ${HP_POINTS.toLocaleString('en-IN')} outlets and distributors does ${S} swaps a day.${abs>=1?' Every refill could be walk-in.':''}`;
   $('#oDay').textContent=fmtL(day); $('#oDayP').textContent=`${fmtL(K)} kitchens × ${R} refills ÷ 365 days.`;
   const load=home/HP_DAILY*100; $('#oLoad').textContent=load.toFixed(1)+'%';
   $('#oLoadP').textContent=`${fmtL(home)} home deliveries a day, on top of HPCL's ≈${fmtL(HP_DAILY)} domestic deliveries a day (May–Jun 2026). With no walk-in at all it would be ${(day/HP_DAILY*100).toFixed(1)}%.`;
